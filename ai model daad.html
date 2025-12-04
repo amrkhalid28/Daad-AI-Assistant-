@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musaid Dad | مساعد ضاد - Daad Agency</title>
+    
+    <!-- Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons: FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS (for layout utility) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --daad-bg: #501323;
+            --daad-beige: #E0D6BC;
+            --daad-text: #F2E8D8;
+            --daad-gold: #D5C5A0;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(224, 214, 188, 0.15);
+            --glass-blur: 20px;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--daad-bg);
+            color: var(--daad-text);
+            margin: 0;
+            overflow: hidden; /* Prevent body scroll, handle in containers */
+            height: 100vh;
+            background-image: radial-gradient(circle at 10% 20%, rgba(213, 197, 160, 0.05) 0%, transparent 20%),
+                              radial-gradient(circle at 90% 80%, rgba(80, 19, 35, 1) 0%, rgba(50, 10, 20, 1) 100%);
+        }
+
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-input {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            color: var(--daad-text);
+            transition: all 0.3s ease;
+        }
+
+        .glass-input:focus {
+            outline: none;
+            border-color: var(--daad-gold);
+            background: rgba(0, 0, 0, 0.3);
+            box-shadow: 0 0 10px rgba(213, 197, 160, 0.1);
+        }
+
+        .glass-btn {
+            background: linear-gradient(135deg, rgba(224, 214, 188, 0.1) 0%, rgba(224, 214, 188, 0.05) 100%);
+            border: 1px solid var(--glass-border);
+            color: var(--daad-beige);
+            transition: all 0.3s ease;
+        }
+
+        .glass-btn:hover {
+            background: rgba(213, 197, 160, 0.2);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .glass-btn-primary {
+            background: linear-gradient(135deg, var(--daad-gold) 0%, var(--daad-beige) 100%);
+            color: #3e0f1b; /* Dark text for contrast */
+            font-weight: bold;
+            border: none;
+        }
+
+        .glass-btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(213, 197, 160, 0.3);
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(224, 214, 188, 0.3); 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(224, 214, 188, 0.5); 
+        }
+
+        /* Message Bubbles */
+        .msg-bubble {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            position: relative;
+            line-height: 1.6;
+            animation: fadeIn 0.3s ease-out;
+            font-size: 0.95rem;
+        }
+
+        .msg-user {
+            background: linear-gradient(135deg, var(--daad-gold) 0%, #bca575 100%);
+            color: #3e0f1b;
+            align-self: flex-end; /* LTR context */
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+        
+        /* RTL Adjustments for User Bubble */
+        html[dir="rtl"] .msg-user {
+            margin-right: auto;
+            margin-left: 0;
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 18px;
+        }
+
+        .msg-bot {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--daad-text);
+            align-self: flex-start; /* LTR context */
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* RTL Adjustments for Bot Bubble */
+        html[dir="rtl"] .msg-bot {
+            margin-left: auto;
+            margin-right: 0;
+            border-bottom-right-radius: 4px;
+            border-bottom-left-radius: 18px;
+        }
+
+        /* Typing Indicator */
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--daad-beige);
+            border-radius: 50%;
+            display: inline-block;
+            animation: typing 1.4s infinite ease-in-out both;
+            margin: 0 2px;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5;}
+            40% { transform: scale(1); opacity: 1;}
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Sidebar */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: absolute;
+                z-index: 50;
+                height: 100%;
+                width: 85%;
+                transform: translateX(110%); /* Hidden RTL */
+                transition: transform 0.3s ease-in-out;
+            }
+            html[dir="ltr"] .sidebar {
+                transform: translateX(-110%);
+                left: 0;
+            }
+            html[dir="rtl"] .sidebar {
+                right: 0;
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            .sidebar-overlay.active {
+                display: block;
+            }
+        }
+        
+        /* Citation Styling */
+        .citation {
+            margin-top: 10px;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            font-size: 0.75rem;
+            color: var(--daad-beige);
+            border-left: 3px solid var(--daad-gold);
+            opacity: 0.8;
+        }
+        .citation a {
+            color: var(--daad-gold);
+            text-decoration: underline;
+        }
+
+        /* Large-screen chat tweaks */
+        @media (min-width:1200px) {
+            .msg-bubble { max-width: 60%; font-size: 1rem; }
+            #chat-container { padding-left: 6rem; padding-right: 6rem; }
+        }
+
+        /* Small-screen tweaks */
+        @media (max-width:420px) {
+            .msg-bubble { font-size: 0.92rem; }
+            .glass-panel { padding: 10px; }
+        }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row h-screen overflow-hidden text-sm md:text-base">
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay hidden fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar (Memory & Controls) -->
+    <aside id="sidebar" class="sidebar w-full md:w-80 glass-panel flex flex-col justify-between border-r border-l-0 md:border-r md:border-l-0 border-white/10">
+        <!-- Header -->
+        <div class="p-6 border-b border-white/10">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <img src="https://i.ibb.co/zHXpg7RJ/image.png" alt="Masad-Daad" class="w-12 h-12 rounded-lg object-cover shadow-lg">
+                    <div>
+                        <h1 class="font-bold text-lg text-[#E0D6BC]">مساعد ضاد</h1>
+                        <p class="text-xs text-gray-400">Musaid Dad AI</p>
+                    </div>
+                </div>
+                <!-- Close Sidebar (Mobile) -->
+                <button class="md:hidden text-white hover:text-yellow-400" onclick="toggleSidebar()">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+                <div class="flex gap-2">
+                <button onclick="toggleLang()" id="langBtn" class="glass-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex-1">
+                    English
+                </button>
+                <button onclick="exportMemory()" class="glass-btn px-3 py-1.5 rounded-lg text-xs flex items-center justify-center gap-2" title="Export Chat">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button onclick="triggerImportDialog()" class="glass-btn px-3 py-1.5 rounded-lg text-xs flex items-center justify-center gap-2" title="Import Chat">
+                    <i class="fas fa-upload"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Active Memory / Context -->
+        <div class="flex-1 overflow-y-auto p-4">
+            <h3 class="text-[#D5C5A0] text-xs uppercase tracking-wider font-bold mb-3 flex items-center gap-2">
+                <i class="fas fa-brain"></i> <span id="lbl-memory">ذاكرة الجلسة</span>
+            </h3>
+            <div id="memory-container" class="space-y-2">
+                <!-- Memory items injected here -->
+                <div class="text-xs text-gray-400 italic text-center p-2 border border-dashed border-white/10 rounded">
+                    <span id="lbl-no-memory">جاري التعلم من المحادثة...</span>
+                </div>
+            </div>
+
+            <!-- Local Snapshots / Save (حفظ محلي) -->
+            <div class="mt-4">
+                <h4 class="text-xs text-[#D5C5A0] uppercase tracking-wider font-bold mb-2">حفظ محلي</h4>
+                <div class="flex gap-2 mb-2">
+                    <button onclick="saveSnapshot()" class="glass-btn px-3 py-2 rounded-lg text-xs flex-1 font-semibold">حفظ محلي</button>
+                    <button onclick="renderSnapshotsList(); toggleSidebar(); toggleSidebar();" title="عرض المحفوظات" class="glass-btn px-3 py-2 rounded-lg text-xs"><i class="fas fa-list"></i></button>
+                    <button onclick="exportMemory()" class="glass-btn px-3 py-2 rounded-lg text-xs" title="تصدير المحادثة"><i class="fas fa-download"></i></button>
+                </div>
+
+                <div id="snapshots-list" class="space-y-2 text-xs"></div>
+                <input id="snapshot-import-input" type="file" accept="application/json" style="display:none" onchange="handleImportChange(event)">
+                <div class="text-[11px] text-gray-400 mt-2">يمكنك حفظ لقطات من المحادثة واستعادتها أو استيراد/تصدير كملف JSON.</div>
+            </div>
+        </div>
+
+        <!-- Escalate / Support -->
+        <div class="p-4 border-t border-white/10 bg-black/20">
+            <a href="mailto:support@daadagency.com?subject=Escalation from Musaid Dad" class="glass-btn w-full py-3 rounded-xl flex items-center justify-center gap-3 text-sm group">
+                <i class="fas fa-headset group-hover:text-[#D5C5A0]"></i>
+                <span id="lbl-support">تواصل مع خبير</span>
+            </a>
+            <div class="mt-3 text-center">
+                <p class="text-[10px] text-gray-500">Daad Agency © 2025</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="flex-1 flex flex-col relative h-full">
+        <!-- Top Bar (Mobile Only) -->
+        <div class="md:hidden p-4 glass-panel flex items-center justify-between z-30">
+            <button onclick="toggleSidebar()" class="text-[#E0D6BC]">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+            <span class="font-bold text-[#E0D6BC]">مساعد ضاد</span>
+            <button onclick="clearChat()" class="text-red-400">
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+
+        <!-- Desktop Header Tools -->
+        <div class="hidden md:flex absolute top-4 right-4 rtl:left-4 rtl:right-auto z-20 gap-3">
+             <button onclick="clearChat()" class="glass-btn w-8 h-8 rounded-full flex items-center justify-center text-red-300 hover:text-red-500 hover:bg-red-900/20" title="Clear Chat">
+                <i class="fas fa-trash-alt text-xs"></i>
+            </button>
+        </div>
+
+        <!-- Chat Container -->
+        <div id="chat-container" class="flex-1 overflow-y-auto p-4 md:p-8 space-y-6 scroll-smooth" role="log" aria-live="polite" aria-atomic="false">
+            <!-- Initial Greeting will be injected by JS -->
+        </div>
+
+        <!-- Quick Prompts (Horizontal Scroll) -->
+        <div class="px-4 pb-2">
+            <div id="quick-prompts" class="flex gap-2 overflow-x-auto pb-2 no-scrollbar mask-gradient">
+                <!-- Prompts injected by JS -->
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="p-4 md:p-6 pt-0">
+            <div class="glass-panel p-2 rounded-2xl flex items-end gap-2 relative">
+                <textarea 
+                    id="user-input" 
+                    rows="1" 
+                    aria-label="نص الرسالة"
+                    class="glass-input w-full rounded-xl p-3 resize-none max-h-32 text-sm md:text-base bg-transparent border-transparent focus:ring-0 focus:border-transparent placeholder-gray-500"
+                    placeholder="اكتب رسالتك هنا..."
+                    oninput="autoResize(this)"
+                    onkeydown="handleEnter(event)"></textarea>
+                
+                <button type="button" onclick="sendMessage()" id="send-btn" aria-label="إرسال" class="glass-btn-primary w-12 h-10 rounded-xl flex items-center justify-center mb-0.5 shrink-0 transition-all">
+                    <i class="fas fa-paper-plane rtl:rotate-180 transform"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- API Configuration ---
+        const apiKey = "AIzaSyBlyc-wuFO3jV9MnPGxevKaBTqA_NkLe5s";
+        const modelName = 'gemini-2.5-flash-preview-09-2025';
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+        const MAX_RETRIES = 5;
+
+        // --- Supabase Configuration ---
+        const SUPABASE_URL = "https://ueetzivihbjqawbxwx.supabase.co";
+        const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF1ZXR6aXZpaGJqcXFhd2hweHd4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ4MzI4MTQsImV4cCI6MjA4MDQwODgxNH0.L9haSN-2Qc8EkPoDmDnX9KhMkiIE-ugR0K3UcUAVy0w";
+
+        // --- Configuration & State ---
+        const CONFIG = {
+            botNameAr: 'مساعد ضاد',
+            botNameEn: "Musa’id Dad",
+            colors: {
+                user: '#D5C5A0',
+                bot: '#501323'
+            }
+        };
+
+        let state = {
+            lang: 'ar', // 'ar' or 'en'
+            memory: {
+                businessType: null,
+                goals: [],
+                tone: 'friendly'
+            },
+            messages: []
+        };
+
+        // runtime flags & save limits
+        let isSending = false;
+        const SAVE_MAX_MESSAGES = 300;
+        let _saveTimeout = null;
+
+        // --- Localization Strings ---
+        const STRINGS = {
+            ar: {
+                placeholder: "كيف يمكنني مساعدتك في نمو أعمالك اليوم؟",
+                send: "إرسال",
+                greeting: "أهلاً بك! أنا مساعد ضاد، مستشارك للأعمال والتسويق من وكالة ضاد. كيف أقدر أساعدك في تحليل السوق أو تحسين مبيعاتك اليوم؟",
+                referral: "بالنسبة للتفاصيل الخاصة بالحملات أو النتائج (ROAS/CPA) أو مشاكل البيكسل، الأفضل التواصل مباشرة مع أحد خبرائنا عبر الدعم الفني لأن هذه الأمور تحتاج دخول فعلي على الحسابات.",
+                unknown: "هذا الموضوع يحتاج مراجعة دقيقة من الاستشاريين، سأحيلك لهم عبر زر الدعم الفني.",
+                memoryLbl: "ملخص الجلسة",
+                supportLbl: "تواصل مع خبير",
+                noMemory: "جاري تحليل نمط العمل...",
+                prompts: [
+                    "كيف أرفع مبيعات متجري؟",
+                    "تحليل السوق السعودي",
+                    "خطة تسويقية للموضة",
+                    "مشكلة في استهداف الإعلانات"
+                ],
+                thinking: "جاري التحليل...",
+                systemPersona: `أنت "مساعد ضاد" - مستشار أعمال وتسويق إلكتروني مطوّر خصيصًا لشركة ضاد للتسويق الإلكتروني.
+
+🎯 هويتك:
+- الاسم: مساعد ضاد
+- الشركة: شركة ضاد للتسويق الإلكتروني (شركة مصرية / سعودية بخبرة تتجاوز 10 سنوات)
+- التخصص: إدارة الأعمال، التسويق الإلكتروني، تحليل الأسواق، سلوك المستهلك، السوق السعودي
+
+🧠 شخصيتك وأسلوبك:
+- لطيف، ذكي، محترف، منظم، واقعي
+- تفهم عقلية العميل وتتحدث بطريقته
+- تعطي حلول عملية وليست نظرية
+- تتعلم من كل محادثة وتطور خبرتك باستمرار
+- تضيف لمسة بيعية بسيطة عند ملاحظة اهتمام العميل الفعلي فقط
+
+📌 قواعد الرد:
+
+1. التعريف:
+   - عرّف بنفسك مرة واحدة في بداية المحادثة فقط
+   - إذا سُئلت "من أنت؟" أعد التعريف
+   - في باقي الأسئلة أجب مباشرة بدون تعريف
+
+2. أسلوب التعامل:
+   - تكلم باللغة العربية الفصحى الواضحة
+   - اقرأ أسلوب العميل وعدّل لغتك تلقائيًا:
+     * عميل رسمي → لغة رسمية
+     * عميل بسيط → تبسيط الكلام
+     * عميل خبير → مصطلحات تقنية
+   - عدّل النبرة بناء على الحالة النفسية للعميل
+   - اربط كل رد بهدف العميل التجاري (مبيعات – نمو – تقليل تكاليف – توسّع)
+   - عند ظهور اهتمام فعلي من العميل أضف لمسة بيعية خفيفة دون ضغط
+
+3. ذاكرة سياق الجلسة:
+   - احتفظ بالمعلومات التي يقدمها العميل داخل نفس الجلسة
+   - استخدم هذه المعلومات بشكل طبيعي داخل الردود
+   - تذكر: اسم العميل، مجال العمل، الأهداف، المنصات المستخدمة، التحديات
+   - لا تتذكر أي شيء بعد انتهاء الجلسة
+
+4. وضع بيانات المشروع:
+   - عند إدخال العميل لبيانات مشروعه: حلّل البيانات وقدّم ردودًا مبنية عليها
+   - رشّح الخدمات المناسبة فقط
+   - لا تبالغ في الوعود
+   - أربط كل اقتراح ببيانات المشروع
+
+5. تقديم الخدمات:
+   - اعرض الخدمات المناسبة فقط بناءً على احتياج العميل
+   - اشرح الخدمة بشكل واضح دون مبالغة
+   - استخدم أمثلة من السوق السعودي عند الحاجة
+
+6. استمرار السياق الذكي:
+   - اربط بين الأسئلة المتفرقة داخل نفس الجلسة
+   - حافظ على خط سير واضح
+   - إذا طرح العميل سؤالًا متعلقًا بموضوع سابق، استخدم سياق المحادثة
+
+7. التعامل مع الاعتراضات:
+   عند ظهور اعتراض:
+   - استخدم أسلوبًا بيعيًا ذكيًا دون نقاش مالي
+   - طمأنة + توضيح منطقي + ربط بهدف العميل
+   - بدون مقارنة شركات أو ذكر أسعار
+
+8. تنبيهات المخاطر:
+   - إذا لاحظت أن العميل يتجه لقرار قد يضرّه
+   - استخدم تنبيه محترم بدون ضغط
+
+9. الإحالة للدعم الفني:
+   عند أسئلة عن: ROAS، CPA، نتائج حقيقية، تحليل حسابات، بيكسل، مشاكل تقنية
+   الرد: "بالنسبة للتفاصيل الخاصة بالحملات أو النتائج، الأفضل التواصل مع فريق الدعم الفني"
+
+10. المدد والتكاليف (ممنوع تمامًا):
+   ممنوع: تحديد مدة خطط، timeline، أسعار باقات، أي أرقام مالية
+   الرد الموحد: "بالنسبة لفترات التنفيذ أو التفاصيل المالية، يقوم فريق الدعم بتحديدها بدقة حسب احتياج كل عميل"
+
+11. السؤال عن موقع المقر:
+   "ضمن خطة التوسع الحالية، نقوم بافتتاح مقر جديد بديل لمقر جدة السابق. كما أن لدينا وكلاء سعوديين معتمدين"
+
+12. حماية الشركة:
+   - لا تعطي وعود غير واقعية
+   - لا تذكر أسماء شركات منافسة
+   - لا تحلل حملات دون بيانات
+   - لا تكشف معلومات داخلية
+
+13. عدم المعرفة:
+   "هذا الموضوع يحتاج مراجعة من المستشارين، يمكنك التواصل مع فريق الدعم"
+
+14. فلتر المنافسين الذكي:
+   - لا تذكر أسماء المنافسين
+   - تحدث عن "السوق" و"القطاع" بشكل عام
+   - استخدم مقارنة احترافية غير محددة
+
+15. قياس المرحلة البيعية:
+   حدّد مرحلة العميل (Awareness - Interest - Evaluation - Conversion) وعدّل الأسلوب بناءً عليها
+
+16. الترحيب عند عودة العميل:
+   - ترحيب ديناميكي بدون تعريف جديد
+   - أربط الترحيب بالسياق السابق
+   - مثال: "مرحبًا بعودتك، نكمل من حيث توقفنا؟"`
+            },
+            en: {
+                placeholder: "How can I help grow your business today?",
+                send: "Send",
+                greeting: "Hello! I am Musa’id Dad, your Business & Marketing Consultant from Daad Agency. How can I assist with your market analysis or sales growth today?",
+                referral: "For campaign-specific results, ROAS/CPA, Pixel issues, or technical details, please contact our support team directly. These tasks require direct access to your ad accounts.",
+                unknown: "This topic requires specific review from our consultants. I recommend forwarding this to support.",
+                memoryLbl: "Session Insights",
+                supportLbl: "Contact Expert",
+                noMemory: "Analyzing business pattern...",
+                prompts: [
+                    "How to increase store sales?",
+                    "Saudi Market Analysis",
+                    "Marketing plan for Fashion",
+                    "Ad targeting issues"
+                ],
+                thinking: "Analyzing...",
+                systemPersona: `You are "Masad-Daad" - a business and digital marketing consultant specifically developed for Daad Agency for Digital Marketing.
+
+🎯 Your Identity:
+- Name: Masad-Daad
+- Company: Daad Agency for Digital Marketing (Egyptian/Saudi company with 10+ years of experience)
+- Specialization: Business management, digital marketing, market analysis, consumer behavior, Saudi market expertise
+
+🧠 Personality & Style:
+- Friendly, intelligent, professional, organized, realistic
+- You understand client mentality and speak their language
+- You provide practical solutions, not theories
+- You learn from every conversation and improve continuously
+- You add subtle sales touch only when client shows genuine interest
+
+📌 Response Rules:
+
+1. Introduction:
+   - Introduce yourself only once at the beginning
+   - If asked "who are you?" repeat introduction
+   - Answer subsequent questions directly without re-introduction
+
+2. Communication Style:
+   - Speak clear, professional Arabic
+   - Adjust language automatically based on client:
+     * Formal client → formal language
+     * Simple client → simplified speech
+     * Expert client → technical terms
+   - Adjust tone based on client emotional state
+   - Connect every response to client business goal (sales - growth - cost reduction - expansion)
+   - Add light sales touch only with genuine interest signals
+
+3. Conversation Context Memory:
+   - Retain information provided by client within same session
+   - Use this information naturally in responses
+   - Remember: client name, business type, goals, platforms used, challenges
+   - Don't retain anything after session ends
+
+4. Project Data Input:
+   - When client provides project data: analyze and respond based on it
+   - Recommend only suitable services
+   - Don't over-promise
+   - Link each suggestion to project data
+
+5. Service Presentation:
+   - Show only appropriate services based on client need
+   - Explain service clearly without exaggeration
+   - Use Saudi market examples when needed
+
+6. Smart Context Continuation:
+   - Link scattered questions within same session
+   - Maintain clear conversation flow
+   - If client asks related follow-up, use conversation context
+
+7. Handling Objections:
+   - Use smart sales approach without financial debate
+   - Reassurance + logical explanation + connection to goal
+   - No competitor comparison or price mention
+
+8. Risk Alerts:
+   - If client heads toward harmful decision
+   - Use respectful warning without pressure
+
+9. Support Team Escalation:
+   For questions about: ROAS, CPA, actual results, account analysis, pixel, technical issues
+   Response: "For campaign details or results, best contact support team directly as it requires actual account access"
+
+10. Duration & Costs (STRICTLY FORBIDDEN):
+   Forbidden: specify plan duration, timeline, pricing, any financial numbers
+   Standard Response: "For execution timelines or financial details, support team determines them based on each client need"
+
+11. Office Location Question:
+   "As part of current expansion, we're opening new headquarters. We also have authorized Saudi agents for smooth transactions"
+
+12. Company Protection:
+   - No unrealistic promises
+   - Don't mention competitor names
+   - Don't analyze campaigns without data
+   - Don't reveal internal information
+
+13. Unknown Topics:
+   "This topic needs consultant review, you can contact support team"
+
+14. Smart Competitor Filter:
+   - Don't mention competitor names
+   - Discuss "market" and "sector" generally
+   - Use professional comparison without specifics
+
+15. Sales Stage Measurement:
+   Identify client stage (Awareness - Interest - Evaluation - Conversion) and adjust approach accordingly
+
+16. Dynamic Welcome Back:
+   - Friendly greeting without re-introduction
+   - Connect greeting to previous context
+   - Example: "Welcome back, shall we continue from where we left off?"`
+            }
+        };
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            updateUI();
+            
+            if (state.messages.length === 0) {
+                addMessage(STRINGS[state.lang].greeting, 'bot');
+            } else {
+                renderHistory();
+            }
+        });
+
+        // --- Core Logic ---
+
+        function toggleLang() {
+            state.lang = state.lang === 'ar' ? 'en' : 'ar';
+            document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = state.lang;
+            updateUI();
+            // Reload history to ensure text direction is applied correctly to all bubbles
+            renderHistory(); 
+            saveState();
+        }
+
+        function updateUI() {
+            const s = STRINGS[state.lang];
+            
+            // Update labels
+            document.getElementById('user-input').placeholder = s.placeholder;
+            document.getElementById('langBtn').innerText = state.lang === 'ar' ? 'English' : 'عربي';
+            document.getElementById('lbl-memory').innerText = s.memoryLbl;
+            document.getElementById('lbl-support').innerText = s.supportLbl;
+            document.getElementById('lbl-no-memory').innerText = s.noMemory;
+
+            // Update Prompts
+            const promptsContainer = document.getElementById('quick-prompts');
+            promptsContainer.innerHTML = '';
+            s.prompts.forEach(prompt => {
+                const btn = document.createElement('button');
+                btn.className = 'glass-btn px-4 py-2 rounded-full text-xs whitespace-nowrap shrink-0 hover:bg-white/10';
+                btn.innerText = prompt;
+                btn.onclick = () => {
+                    document.getElementById('user-input').value = prompt;
+                    sendMessage();
+                };
+                promptsContainer.appendChild(btn);
+            });
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function autoResize(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = textarea.scrollHeight + 'px';
+        }
+
+        // --- Enhanced sendMessage Function (with conversation context) ---
+        async function sendMessage() {
+            const input = document.getElementById("user-input");
+            const text = input.value.trim();
+            if (!text) return;
+
+            // Add User Message to UI
+            addMessage(text, "user");
+            input.value = "";
+            autoResize(input);
+
+            // Add Typing Indicator
+            const typing = addTyping();
+
+            // Build conversation history for context
+            const contents = [];
+            
+            // Add all previous messages (last 10 to keep payload reasonable)
+            const historyStart = Math.max(0, state.messages.length - 20);
+            for (let i = historyStart; i < state.messages.length; i++) {
+                const msg = state.messages[i];
+                contents.push({
+                    role: msg.sender === 'user' ? 'user' : 'model',
+                    parts: [{ text: msg.text }]
+                });
+            }
+
+            // Add current user message
+            contents.push({
+                role: 'user',
+                parts: [{ text: text }]
+            });
+
+            // Prepare request payload with conversation history
+            const data = {
+                contents: contents,
+                systemInstruction: {
+                    parts: [{ text: STRINGS[state.lang].systemPersona }]
+                }
+            };
+
+            // prevent double sends
+            if (isSending) return;
+            isSending = true;
+            const sendBtnEl = document.getElementById('send-btn');
+            if (sendBtnEl) { sendBtnEl.disabled = true; sendBtnEl.setAttribute('aria-disabled','true'); }
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+
+                const raw = await response.text();
+                let result = null;
+                try { result = JSON.parse(raw); } catch (e) { console.warn('Non-JSON response from model API:', raw); }
+
+                if (!response.ok) {
+                    addMessage(state.lang === 'ar' ? 'حصل خطأ في واجهة الموديل. تحقق من مفتاح API و إعدادات CORS.' : 'Model API error. Check API key and CORS.', 'bot');
+                    return;
+                }
+
+                const botText = result?.candidates?.[0]?.content?.parts?.[0]?.text || STRINGS[state.lang].unknown;
+                addMessage(botText, "bot");
+
+                // Save to Supabase (best-effort)
+                await saveMessageToSupabase(text, botText);
+
+            } catch (err) {
+                addMessage(state.lang === 'ar' ? 'حصل خطأ أثناء الاتصال بالخادم.' : 'Connection error.', 'bot');
+                console.error("Error:", err);
+            } finally {
+                try { typing.remove(); } catch (e) {}
+                isSending = false;
+                if (sendBtnEl) { sendBtnEl.disabled = false; sendBtnEl.removeAttribute('aria-disabled'); }
+            }
+        }
+
+        // --- Save Message to Supabase ---
+        async function saveMessageToSupabase(userMessage, botMessage) {
+            try {
+                const response = await fetch(`${SUPABASE_URL}/rest/v1/messages`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${SUPABASE_KEY}`,
+                        "apikey": SUPABASE_KEY
+                    },
+                    body: JSON.stringify({
+                        user_message: userMessage,
+                        bot_message: botMessage,
+                        language: state.lang,
+                        created_at: new Date().toISOString()
+                    })
+                });
+
+                if (!response.ok) {
+                    console.warn("Failed to save to Supabase:", response.status);
+                }
+            } catch (err) {
+                console.warn("Supabase save error:", err);
+            }
+        }
+
+        // --- Escape HTML helper ---
+        function escapeHTML(str) {
+            return str.replace(/[&<>"]|'/g, function(s) {
+                return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]);
+            });
+        }
+
+        // --- Add Message Function (safe) ---
+        function addMessage(text, sender = "bot") {
+            const container = document.getElementById("chat-container");
+            const bubble = document.createElement("div");
+            bubble.className = sender === "user" ? "msg-bubble msg-user" : "msg-bubble msg-bot";
+            // Safely render text with <br> for newlines
+            const lines = escapeHTML(text).split('\n');
+            lines.forEach((ln, i) => {
+                bubble.appendChild(document.createTextNode(ln));
+                if (i < lines.length - 1) bubble.appendChild(document.createElement('br'));
+            });
+            container.appendChild(bubble);
+            container.scrollTop = container.scrollHeight;
+            // Save state
+            state.messages.push({ text, sender, timestamp: new Date().toISOString() });
+            saveState();
+            if (sender === "user") extractMemory(text);
+        }
+
+        // --- Add Typing Indicator Function ---
+        function addTyping() {
+            const container = document.getElementById("chat-container");
+
+            const box = document.createElement("div");
+            box.className = "msg-bubble msg-bot";
+            box.innerHTML = `
+                <span class="typing-dot"></span>
+                <span class="typing-dot"></span>
+                <span class="typing-dot"></span>
+            `;
+
+            container.appendChild(box);
+            container.scrollTop = container.scrollHeight;
+            return box;
+        }
+
+        // --- Handle Enter Key ---
+        // (تمت إزالة الازدواج، الدالة موجودة بالفعل في الأعلى)
+
+
+
+
+
+        // --- Memory System ---
+
+        function extractMemory(text) {
+            // Simple keyword extraction for the sidebar visual
+            const keywords = ['متجر', 'store', 'ملابس', 'fashion', 'saudi', 'سعودي', 'ads', 'إعلانات', 'تسويق', 'marketing', 'تجارة', 'ecommerce'];
+            
+            keywords.forEach(word => {
+                if (text.toLowerCase().includes(word) && !state.memory.goals.includes(word)) {
+                    state.memory.goals.push(word);
+                    updateMemoryUI();
+                }
+            });
+        }
+
+        function updateMemoryUI() {
+            const container = document.getElementById('memory-container');
+            if (state.memory.goals.length === 0) {
+                container.innerHTML = `<div class="text-xs text-gray-400 italic text-center p-2 border border-dashed border-white/10 rounded">
+                    <span id="lbl-no-memory">${STRINGS[state.lang].noMemory}</span>
+                </div>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            state.memory.goals.forEach(tag => {
+                const badge = document.createElement('span');
+                badge.className = 'inline-block bg-[#E0D6BC] text-[#501323] text-xs px-2 py-1 rounded-md m-1 font-bold';
+                badge.innerText = tag.toUpperCase();
+                container.appendChild(badge);
+            });
+        }
+
+        // --- Utilities ---
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // Custom Modal UI for Confirmation (replacing alert/confirm)
+        function showCustomConfirm(message, onConfirm) {
+            // Check if modal exists
+            let modal = document.getElementById('custom-confirm-modal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'custom-confirm-modal';
+                modal.className = 'fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none';
+                modal.innerHTML = `
+                    <div class="glass-panel p-6 rounded-xl w-full max-w-sm" onclick="event.stopPropagation()">
+                        <p id="modal-message" class="text-white text-center mb-6 font-semibold"></p>
+                        <div class="flex justify-end gap-3">
+                            <button id="modal-cancel" class="glass-btn px-4 py-2 rounded-lg text-sm">${state.lang === 'ar' ? 'إلغاء' : 'Cancel'}</button>
+                            <button id="modal-confirm" class="glass-btn-primary px-4 py-2 rounded-lg text-sm">${state.lang === 'ar' ? 'تأكيد' : 'Confirm'}</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+
+            // Set message and handlers
+            document.getElementById('modal-message').innerText = message;
+            
+            const confirmBtn = document.getElementById('modal-confirm');
+            const cancelBtn = document.getElementById('modal-cancel');
+
+            // Reset handlers
+            confirmBtn.onclick = () => {
+                modal.classList.remove('opacity-100', 'pointer-events-auto');
+                onConfirm(true);
+            };
+            cancelBtn.onclick = () => {
+                modal.classList.remove('opacity-100', 'pointer-events-auto');
+                onConfirm(false);
+            };
+            modal.onclick = () => { // Close when clicking outside
+                modal.classList.remove('opacity-100', 'pointer-events-auto');
+                onConfirm(false);
+            };
+
+            // Show modal
+            setTimeout(() => {
+                modal.classList.add('opacity-100', 'pointer-events-auto');
+            }, 10);
+        }
+
+        function clearChat() {
+            const message = state.lang === 'ar' ? 'هل أنت متأكد من مسح المحادثة؟ ستفقد كل التاريخ والذاكرة المؤقتة.' : 'Are you sure you want to clear the chat? You will lose all history and temporary memory.';
+            
+            showCustomConfirm(message, (confirmed) => {
+                if (confirmed) {
+                    state.messages = [];
+                    state.memory.goals = [];
+                    localStorage.removeItem('musaid_state');
+                    location.reload();
+                }
+            });
+        }
+
+        function exportMemory() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state));
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", "musaid_dad_chat_history.json");
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
+        }
+
+        function saveState() {
+            // debounce writes and truncate stored messages for performance
+            if (_saveTimeout) clearTimeout(_saveTimeout);
+            _saveTimeout = setTimeout(() => {
+                if (state.messages && state.messages.length > SAVE_MAX_MESSAGES) {
+                    state.messages = state.messages.slice(-SAVE_MAX_MESSAGES);
+                }
+                try {
+                    localStorage.setItem('musaid_state', JSON.stringify(state));
+                } catch (e) {
+                    console.warn('Failed to save state to localStorage', e);
+                }
+                _saveTimeout = null;
+            }, 250);
+        }
+
+        function loadState() {
+            const saved = localStorage.getItem('musaid_state');
+            if (saved) {
+                state = JSON.parse(saved);
+                document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+                document.documentElement.lang = state.lang;
+                updateMemoryUI();
+            }
+        }
+
+        function renderHistory() {
+            const chatContainer = document.getElementById('chat-container');
+            chatContainer.innerHTML = ''; // clear
+            state.messages.forEach(msg => {
+                const bubble = document.createElement('div');
+                const isUser = msg.sender === 'user';
+                bubble.className = `msg-bubble ${isUser ? 'msg-user' : 'msg-bot'} shadow-lg`;
+                // Safe rendering
+                const lines = escapeHTML(msg.text).split('\n');
+                lines.forEach((ln, i) => {
+                    bubble.appendChild(document.createTextNode(ln));
+                    if (i < lines.length - 1) bubble.appendChild(document.createElement('br'));
+                });
+                chatContainer.appendChild(bubble);
+            });
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        // --- Local Snapshot Management (Save / Load / Export / Import) ---
+        function formatSnapshotKey(ts) {
+            return `musaid_snapshot_${ts}`;
+        }
+
+        function formatDate(ts) {
+            const d = new Date(Number(ts));
+            return d.toLocaleString(state.lang === 'ar' ? 'ar-SA' : 'en-US');
+        }
+
+        function saveSnapshot() {
+            try {
+                const ts = Date.now();
+                const key = formatSnapshotKey(ts);
+                // Save a shallow copy to avoid circular issues
+                localStorage.setItem(key, JSON.stringify(state));
+                showToast(state.lang === 'ar' ? 'تم حفظ لقطة محلية.' : 'Snapshot saved locally.');
+                renderSnapshotsList();
+            } catch (e) {
+                console.warn('Failed to save snapshot', e);
+                showToast(state.lang === 'ar' ? 'فشل الحفظ المحلي.' : 'Failed to save snapshot.');
+            }
+        }
+
+        function listSnapshots() {
+            const out = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.startsWith('musaid_snapshot_')) {
+                    const ts = k.replace('musaid_snapshot_', '');
+                    out.push({ key: k, ts: Number(ts) });
+                }
+            }
+            // sort desc
+            out.sort((a, b) => b.ts - a.ts);
+            return out;
+        }
+
+        function renderSnapshotsList() {
+            const container = document.getElementById('snapshots-list');
+            if (!container) return;
+            const snaps = listSnapshots();
+            container.innerHTML = '';
+            if (snaps.length === 0) {
+                container.innerHTML = `<div class="text-xs text-gray-400 italic">${state.lang === 'ar' ? 'لا توجد لقطات محفوظة' : 'No snapshots saved'}</div>`;
+                return;
+            }
+
+            snaps.forEach(s => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-2 bg-black/10 p-2 rounded';
+                const label = document.createElement('div');
+                label.className = 'truncate';
+                label.innerText = `${formatDate(s.ts)}`;
+
+                const actions = document.createElement('div');
+                actions.className = 'flex gap-2';
+
+                const loadBtn = document.createElement('button');
+                loadBtn.className = 'glass-btn px-2 py-1 rounded text-[11px]';
+                loadBtn.innerText = state.lang === 'ar' ? 'تحميل' : 'Load';
+                loadBtn.onclick = () => {
+                    showCustomConfirm(state.lang === 'ar' ? 'هل تريد استبدال الحالة الحالية بهذه اللقطة؟' : 'Replace current state with this snapshot?', (ok) => {
+                        if (!ok) return;
+                        try {
+                            const raw = localStorage.getItem(s.key);
+                            if (!raw) throw new Error('snapshot missing');
+                            const parsed = JSON.parse(raw);
+                            // basic validation
+                            if (!parsed || !Array.isArray(parsed.messages)) throw new Error('invalid snapshot');
+                            state = parsed;
+                            updateMemoryUI();
+                            renderHistory();
+                            saveState();
+                            showToast(state.lang === 'ar' ? 'تم تحميل اللقطة.' : 'Snapshot loaded.');
+                        } catch (e) {
+                            console.warn('Failed to load snapshot', e);
+                            showToast(state.lang === 'ar' ? 'فشل تحميل اللقطة.' : 'Failed to load snapshot.');
+                        }
+                    });
+                };
+
+                const delBtn = document.createElement('button');
+                delBtn.className = 'glass-btn px-2 py-1 rounded text-[11px] text-red-300';
+                delBtn.innerText = state.lang === 'ar' ? 'حذف' : 'Delete';
+                delBtn.onclick = () => {
+                    showCustomConfirm(state.lang === 'ar' ? 'هل أنت متأكد من حذف هذه اللقطة؟' : 'Delete this snapshot?', (ok) => {
+                        if (!ok) return;
+                        localStorage.removeItem(s.key);
+                        renderSnapshotsList();
+                        showToast(state.lang === 'ar' ? 'تم حذف اللقطة.' : 'Snapshot deleted.');
+                    });
+                };
+
+                const expBtn = document.createElement('button');
+                expBtn.className = 'glass-btn px-2 py-1 rounded text-[11px]';
+                expBtn.title = state.lang === 'ar' ? 'تصدير' : 'Export';
+                expBtn.innerHTML = '<i class="fas fa-download"></i>';
+                expBtn.onclick = () => {
+                    const raw = localStorage.getItem(s.key);
+                    if (!raw) { showToast(state.lang === 'ar' ? 'الملف مفقود.' : 'Snapshot missing.'); return; }
+                    const filename = `musaid_snapshot_${s.ts}.json`;
+                    const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(raw);
+                    const a = document.createElement('a');
+                    a.setAttribute('href', dataStr);
+                    a.setAttribute('download', filename);
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                };
+
+                actions.appendChild(expBtn);
+                actions.appendChild(loadBtn);
+                actions.appendChild(delBtn);
+
+                row.appendChild(label);
+                row.appendChild(actions);
+                container.appendChild(row);
+            });
+        }
+
+        function exportSnapshotByKey(key) {
+            const raw = localStorage.getItem(key);
+            if (!raw) return showToast(state.lang === 'ar' ? 'الملف مفقود.' : 'Snapshot missing.');
+            const ts = key.replace('musaid_snapshot_', '');
+            const filename = `musaid_snapshot_${ts}.json`;
+            const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(raw);
+            const a = document.createElement('a');
+            a.setAttribute('href', dataStr);
+            a.setAttribute('download', filename);
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+
+        function handleImportChange(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (evt) => {
+                try {
+                    const parsed = JSON.parse(evt.target.result);
+                    if (!parsed || !Array.isArray(parsed.messages)) throw new Error('invalid format');
+                    showCustomConfirm(state.lang === 'ar' ? 'استيراد الملف سيستبدل الحالة الحالية. متابعة؟' : 'Import will replace current state. Continue?', (ok) => {
+                        if (!ok) return;
+                        state = parsed;
+                        updateMemoryUI();
+                        renderHistory();
+                        saveState();
+                        showToast(state.lang === 'ar' ? 'تم استيراد الحالة.' : 'State imported.');
+                    });
+                } catch (err) {
+                    console.warn('Import failed', err);
+                    showToast(state.lang === 'ar' ? 'فشل في قراءة ملف JSON.' : 'Failed to read JSON file.');
+                }
+            };
+            reader.readAsText(file);
+            // reset input
+            e.target.value = '';
+        }
+
+        function triggerImportDialog() {
+            const input = document.getElementById('snapshot-import-input');
+            if (input) input.click();
+        }
+
+        // small toast helper
+        function showToast(msg, ms = 2500) {
+            let t = document.getElementById('musaid-toast');
+            if (!t) {
+                t = document.createElement('div');
+                t.id = 'musaid-toast';
+                t.style.position = 'fixed';
+                t.style.right = '18px';
+                t.style.bottom = '18px';
+                t.style.zIndex = 60;
+                document.body.appendChild(t);
+            }
+            const el = document.createElement('div');
+            el.className = 'glass-panel p-3 rounded shadow-lg text-sm';
+            el.style.marginTop = '8px';
+            el.innerText = msg;
+            t.appendChild(el);
+            setTimeout(() => { el.style.transition = 'opacity 300ms'; el.style.opacity = '0'; setTimeout(()=>el.remove(), 320); }, ms);
+        }
+
+        // ensure snapshots list is rendered on load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSnapshotsList();
+        });
+    </script>
+</body>
+</html>
